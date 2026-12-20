@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Md Jobayet Islam Oni | Personal Bio & Contact</title>
+  <title>Md Jobayet Islam Oni | Education Cost Accountability</title>
+  <meta name="description" content="Official bio site of Md Jobayet Islam Oni — Age 18, College 1st Year (Humanity Group), born 9 August 2008." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
     :root {
       --bg-cream: #FAF3E4;
@@ -20,13 +20,13 @@
       --text: #24374B;
       --muted: #53687E;
       --border: #E6DAC3;
-      --danger: #B42318;
-      --success: #067647;
       --shadow: 0 14px 36px rgba(13, 49, 88, 0.08);
       --radius: 22px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg-cream);
@@ -36,6 +36,7 @@
       display: flex;
       flex-direction: column;
     }
+
     .navbar {
       position: sticky; top: 0; z-index: 100;
       background: rgba(250, 243, 228, 0.94);
@@ -61,10 +62,12 @@
       text-decoration: none; color: var(--navy);
       font-weight: 600; font-size: 0.9rem;
     }
+
     .container {
       max-width: 980px; margin: 32px auto 60px;
       padding: 0 20px; flex: 1; width: 100%;
     }
+
     .hero-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -105,10 +108,12 @@
       padding: 12px 28px; border-radius: 999px; font-weight: 800;
       font-size: 0.94rem; border: none; cursor: pointer;
     }
+
     .section-title {
       text-align: center; font-family: 'Merriweather', serif;
       color: var(--navy); font-size: 1.35rem; margin: 32px 0 18px;
     }
+
     .info-grid {
       display: grid; grid-template-columns: repeat(3, 1fr);
       gap: 16px; margin-bottom: 28px;
@@ -126,7 +131,8 @@
     }
     .info-value { font-size: 1.08rem; font-weight: 800; color: var(--navy); }
     .info-sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
-    .two-col { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+
+    .two-col { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; margin-bottom: 28px; }
     .panel {
       background: var(--bg-card); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
@@ -144,6 +150,7 @@
     .detail-list li:last-child { border-bottom: none; }
     .detail-list span:first-child { color: var(--muted); font-weight: 600; }
     .detail-list span:last-child { color: var(--navy); font-weight: 700; text-align: right; }
+
     .motto-panel {
       background: linear-gradient(145deg, var(--navy), #174374);
       color: #fff; border: none;
@@ -160,61 +167,61 @@
     }
     .motto-panel p { color: #D6E4F2; font-size: 0.9rem; }
 
-    .contact-section { margin-top: 28px; }
-    .step-box {
-      background: var(--bg-cream); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px; margin-bottom: 16px;
+    /* Contact Form Styling */
+    .contact-form div {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
     }
-    .step-title {
-      font-weight: 800; color: var(--navy);
-      margin-bottom: 12px; font-size: 0.98rem;
-    }
-    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .form-group label { font-weight: 700; font-size: 0.88rem; color: var(--navy); }
-    .form-group input, .form-group textarea {
-      width: 100%; padding: 12px 14px;
-      border-radius: 12px; border: 1.5px solid var(--border);
-      background: #fff; font-family: inherit; font-size: 0.95rem; color: var(--text);
-    }
-    .form-group textarea { min-height: 150px; resize: vertical; }
-    .row-inline { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 11px 20px; border-radius: 999px; font-weight: 800;
-      font-size: 0.9rem; cursor: pointer; border: none;
-    }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-teal { background: var(--teal); color: #fff; }
-    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .timer-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--navy); color: var(--gold);
-      font-weight: 800; padding: 8px 14px; border-radius: 999px;
+    .contact-form label {
+      font-weight: 700;
       font-size: 0.88rem;
+      color: var(--navy);
     }
-    .msg { font-size: 0.88rem; font-weight: 700; margin-top: 8px; }
-    .msg.error { color: var(--danger); }
-    .msg.success { color: var(--success); }
-    .verified-email-box {
-      background: var(--teal-soft); color: var(--teal);
-      padding: 10px 14px; border-radius: 12px;
-      font-weight: 800; font-size: 0.92rem;
-      word-break: break-all; margin-bottom: 14px;
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
     }
-    .word-counter { text-align: right; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
-    .hidden { display: none !important; }
-    .blocked-box {
-      background: #FDECEC; border: 1.5px solid #F5B5B5;
-      color: var(--danger); padding: 18px; border-radius: 14px;
-      font-weight: 800; text-align: center; margin-top: 8px;
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(28, 128, 121, 0.15);
     }
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+    .contact-form button[type="submit"] {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .contact-form button[type="submit"]:hover {
+      transform: translateY(-2px);
+    }
+
     footer {
       text-align: center; padding: 20px;
       color: var(--muted); font-size: 0.84rem;
       border-top: 1px solid var(--border);
       background: rgba(255, 253, 248, 0.6);
     }
+
     @media (max-width: 760px) {
       .info-grid { grid-template-columns: 1fr 1fr; }
       .two-col { grid-template-columns: 1fr; }
@@ -222,10 +229,12 @@
     }
     @media (max-width: 480px) {
       .info-grid { grid-template-columns: 1fr; }
+      .hero-card { padding: 28px 18px; }
     }
   </style>
 </head>
 <body>
+
   <header class="navbar">
     <div class="nav-container">
       <a href="#" class="brand">
@@ -308,73 +317,30 @@
       </div>
     </section>
 
-    <section class="contact-section" id="contact">
+    <section id="contact">
       <div class="panel">
-        <h3>Contact Us (Gmail Verification)</h3>
+        <h3>Contact Us</h3>
         <p style="color:var(--muted); font-size:0.92rem; margin-bottom:18px;">
-          Enter your real Gmail address to receive a 6-digit code. Verify within 45 seconds.
-          3 failed attempts will immediately block access.
+          Have a question or message? Fill out the form below and it will be sent directly to my Gmail.
         </p>
 
-        <div id="blockedBox" class="blocked-box hidden">
-          🚫 You have failed 3 times. For security reasons, you have been blocked.
-        </div>
-
-        <div class="step-box" id="step1">
-          <div class="step-title">Step 1: Enter Your Gmail Address</div>
-          <div class="form-group">
-            <label for="userEmail">Your Gmail Address</label>
-            <input id="userEmail" type="email" placeholder="example@gmail.com" autocomplete="email" />
+        <form class="contact-form" action="https://formsubmit.app/f/yfsqr9ftx5" method="POST">
+          <div>
+            <label for="fs-name">Name</label>
+            <input id="fs-name" type="text" name="name" placeholder="Jane Doe" required>
           </div>
-          <div class="row-inline">
-            <button type="button" class="btn btn-teal" id="sendCodeBtn" onclick="sendOtp()">
-              Send Code to Gmail
-            </button>
-            <span class="timer-badge hidden" id="timerBadge">
-              ⏱ Time Left: <span id="timerText">45s</span>
-            </span>
+          <div>
+            <label for="fs-email">Email</label>
+            <input id="fs-email" type="email" name="email" placeholder="jane@example.com" required>
           </div>
-          <div class="msg" id="step1Msg"></div>
-        </div>
-
-        <div class="step-box hidden" id="step2">
-          <div class="step-title">Step 2: Enter the 6-Digit Code Sent to Your Gmail</div>
-          <div class="form-group">
-            <label for="otpInput">Verification Code (6 digits)</label>
-            <input id="otpInput" type="text" maxlength="6" placeholder="123456" inputmode="numeric" />
+          <div>
+            <label for="fs-message">Message</label>
+            <textarea id="fs-message" name="message" rows="5" placeholder="How can we help?" required></textarea>
           </div>
-          <div class="row-inline">
-            <button type="button" class="btn btn-navy" id="verifyBtn" onclick="verifyOtp()">
-              Verify Code
-            </button>
-            <button type="button" class="btn btn-outline" id="resendBtn" onclick="sendOtp()">
-              Resend Code
-            </button>
-          </div>
-          <div class="msg" id="step2Msg"></div>
-        </div>
-
-        <div class="step-box hidden" id="step3">
-          <div class="step-title">Step 3: Verified — Enter Your Name & Description</div>
-          <div class="verified-email-box">
-            ✔ Verified Gmail: <span id="verifiedEmailDisplay"></span>
-          </div>
-          <div class="form-group">
-            <label for="senderName">Your Name</label>
-            <input id="senderName" type="text" placeholder="Enter your full name" autocomplete="name" />
-          </div>
-          <div class="form-group">
-            <label for="senderContext">Full Context / Description (Max 1000 words)</label>
-            <textarea id="senderContext" placeholder="Write your full context here (maximum 1000 words)..." oninput="updateWordCount()"></textarea>
-            <div class="word-counter">
-              Words: <span id="wordCount">0</span> / 1000
-            </div>
-          </div>
-          <button type="button" class="btn btn-teal" id="finalSubmitBtn" onclick="submitFinalForm()">
-            Submit Message
-          </button>
-          <div class="msg" id="step3Msg"></div>
-        </div>
+          <!-- Honeypot: leave this hidden field empty to catch bots -->
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+          <button type="submit">Submit</button>
+        </form>
       </div>
     </section>
   </main>
@@ -385,228 +351,6 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-
-    // ==========================================================
-    // ১) এখানে আপনার EmailJS তথ্য বসান
-    // ==========================================================
-    const EMAILJS_PUBLIC_KEY = "5tE9omI70tgOPU5Yc";
-    const EMAILJS_SERVICE_ID = "service_7isl43q";
-    const EMAILJS_OTP_TEMPLATE_ID = "template_ffa4m1v";
-    const EMAILJS_MSG_TEMPLATE_ID = "template_sxvjexm";
-
-    if (window.emailjs) {
-      emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-    }
-
-    const MAX_FAILED_ATTEMPTS = 3;
-    const STORAGE_ATTEMPTS_KEY = 'jobayet_contact_failed_attempts';
-    const STORAGE_BLOCKED_KEY = 'jobayet_contact_blocked';
-
-    let failedAttempts = parseInt(localStorage.getItem(STORAGE_ATTEMPTS_KEY) || '0', 10);
-    let isBlocked = localStorage.getItem(STORAGE_BLOCKED_KEY) === 'true';
-
-    let generatedOtp = "";
-    let currentEmail = "";
-    let otpVerified = false;
-    let timerInterval = null;
-    let timeLeft = 45;
-
-    window.addEventListener('DOMContentLoaded', function () {
-      if (isBlocked || failedAttempts >= MAX_FAILED_ATTEMPTS) {
-        applyBlockedState();
-      }
-    });
-
-    function applyBlockedState() {
-      isBlocked = true;
-      localStorage.setItem(STORAGE_BLOCKED_KEY, 'true');
-      clearInterval(timerInterval);
-      document.getElementById('blockedBox').classList.remove('hidden');
-      document.getElementById('step1').classList.add('hidden');
-      document.getElementById('step2').classList.add('hidden');
-      document.getElementById('step3').classList.add('hidden');
-    }
-
-    function registerFailure(reasonText) {
-      failedAttempts++;
-      localStorage.setItem(STORAGE_ATTEMPTS_KEY, String(failedAttempts));
-      const remaining = MAX_FAILED_ATTEMPTS - failedAttempts;
-      generatedOtp = "";
-      if (failedAttempts >= MAX_FAILED_ATTEMPTS) {
-        applyBlockedState();
-        return;
-      }
-      setMsg('step2Msg', `${reasonText} You have ${remaining} attempt(s) left.`, 'error');
-    }
-
-    function generateSixDigitOtp() {
-      return String(Math.floor(100000 + Math.random() * 900000));
-    }
-
-    function startTimer() {
-      clearInterval(timerInterval);
-      timeLeft = 45;
-      const badge = document.getElementById('timerBadge');
-      const text = document.getElementById('timerText');
-      badge.classList.remove('hidden');
-      text.textContent = timeLeft + 's';
-
-      timerInterval = setInterval(() => {
-        timeLeft--;
-        text.textContent = timeLeft + 's';
-        if (timeLeft <= 0) {
-          clearInterval(timerInterval);
-          badge.classList.add('hidden');
-          if (!isBlocked && !otpVerified) {
-            registerFailure('⏱ Time expired (45 seconds).');
-          }
-        }
-      }, 1000);
-    }
-
-    function setMsg(id, text, type) {
-      const el = document.getElementById(id);
-      el.textContent = text;
-      el.className = 'msg ' + (type || '');
-    }
-
-    async function sendOtp() {
-      if (isBlocked) return applyBlockedState();
-      const emailInput = document.getElementById('userEmail').value.trim();
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(emailInput)) {
-        setMsg('step1Msg', 'Please enter a valid email address.', 'error');
-        return;
-      }
-      if (!emailInput.toLowerCase().endsWith('@gmail.com')) {
-        setMsg('step1Msg', 'Please use a real Gmail address (@gmail.com).', 'error');
-        return;
-      }
-
-      currentEmail = emailInput;
-      generatedOtp = generateSixDigitOtp();
-      otpVerified = false;
-
-      const btn = document.getElementById('sendCodeBtn');
-      btn.disabled = true;
-      setMsg('step1Msg', 'Sending code...', '');
-
-      try {
-        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_OTP_TEMPLATE_ID, {
-          to_email: currentEmail,
-          otp_code: generatedOtp
-        });
-
-        setMsg('step1Msg', '✔ Code sent! Please check your Gmail inbox.', 'success');
-        document.getElementById('step2').classList.remove('hidden');
-        document.getElementById('step3').classList.add('hidden');
-        document.getElementById('otpInput').value = '';
-        setMsg('step2Msg', `You have ${MAX_FAILED_ATTEMPTS - failedAttempts} attempt(s) remaining.`, '');
-        startTimer();
-        document.getElementById('otpInput').focus();
-      } catch (err) {
-        console.error(err);
-        setMsg('step1Msg', 'Failed to send code. Please check EmailJS setup.', 'error');
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    function verifyOtp() {
-      if (isBlocked) return applyBlockedState();
-      if (timeLeft <= 0) {
-        registerFailure('⏱ Time expired!');
-        return;
-      }
-      const entered = document.getElementById('otpInput').value.trim();
-      if (entered.length !== 6) {
-        setMsg('step2Msg', 'Please enter all 6 digits.', 'error');
-        return;
-      }
-      if (!generatedOtp || entered !== generatedOtp) {
-        registerFailure('❌ Incorrect verification code.');
-        document.getElementById('otpInput').value = '';
-        return;
-      }
-
-      otpVerified = true;
-      clearInterval(timerInterval);
-      document.getElementById('timerBadge').classList.add('hidden');
-      setMsg('step2Msg', '✔ Verification successful!', 'success');
-      document.getElementById('verifiedEmailDisplay').textContent = currentEmail;
-      document.getElementById('step3').classList.remove('hidden');
-      document.getElementById('senderName').focus();
-    }
-
-    document.getElementById('otpInput').addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        verifyOtp();
-      }
-    });
-
-    function updateWordCount() {
-      const textarea = document.getElementById('senderContext');
-      const words = textarea.value.trim() ? textarea.value.trim().split(/\s+/).length : 0;
-      document.getElementById('wordCount').textContent = words;
-      if (words > 1000) {
-        setMsg('step3Msg', '⚠ Maximum limit is 1000 words.', 'error');
-      } else {
-        setMsg('step3Msg', '', '');
-      }
-    }
-
-    async function submitFinalForm() {
-      if (isBlocked) return applyBlockedState();
-      if (!otpVerified) {
-        setMsg('step3Msg', 'Please verify your Gmail first.', 'error');
-        return;
-      }
-      const name = document.getElementById('senderName').value.trim();
-      const context = document.getElementById('senderContext').value.trim();
-      const words = context ? context.split(/\s+/).length : 0;
-
-      if (!name) {
-        setMsg('step3Msg', 'Please enter your name.', 'error');
-        return;
-      }
-      if (!context) {
-        setMsg('step3Msg', 'Please enter your full description.', 'error');
-        return;
-      }
-      if (words > 1000) {
-        setMsg('step3Msg', 'Word limit exceeded (maximum 1000 words).', 'error');
-        return;
-      }
-
-      const btn = document.getElementById('finalSubmitBtn');
-      btn.disabled = true;
-      setMsg('step3Msg', 'Sending message...', '');
-
-      try {
-        // আপনার স্ক্রিনশটের Contact Us টেমপ্লেটের ভেরিয়েবল অনুযায়ী পাঠানো হচ্ছে
-        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_MSG_TEMPLATE_ID, {
-          name: name,
-          email: currentEmail,
-          title: `Verified Contact (${words}/1000 words)`,
-          time: new Date().toLocaleString(),
-          message: `Verified Gmail: ${currentEmail}\nWord Count: ${words}/1000\n\nDescription:\n${context}`
-        });
-
-        setMsg('step3Msg', '✔ Thank you! Your message has been sent successfully.', 'success');
-        document.getElementById('senderName').value = '';
-        document.getElementById('senderContext').value = '';
-        document.getElementById('wordCount').textContent = '0';
-
-        localStorage.removeItem(STORAGE_ATTEMPTS_KEY);
-        failedAttempts = 0;
-      } catch (err) {
-        console.error(err);
-        setMsg('step3Msg', 'Failed to send message. Please try again.', 'error');
-      } finally {
-        btn.disabled = false;
-      }
-    }
   </script>
 </body>
 </html>
