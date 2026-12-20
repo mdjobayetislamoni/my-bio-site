@@ -20,6 +20,8 @@
       --text: #24374B;
       --muted: #53687E;
       --border: #E6DAC3;
+      --success: #067647;
+      --success-bg: #E6F7F3;
       --shadow: 0 14px 36px rgba(13, 49, 88, 0.08);
       --radius: 22px;
     }
@@ -167,7 +169,7 @@
     }
     .motto-panel p { color: #D6E4F2; font-size: 0.9rem; }
 
-    /* Contact Form Styling */
+    /* Contact Form */
     .contact-form div {
       display: flex;
       flex-direction: column;
@@ -213,6 +215,31 @@
     }
     .contact-form button[type="submit"]:hover {
       transform: translateY(-2px);
+    }
+    .contact-form button[type="submit"]:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Custom Inline Success / Error Message */
+    .form-msg {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .form-msg.show { display: block; }
+    .form-msg.success {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1.5px solid #A7E3D0;
+    }
+    .form-msg.error {
+      background: #FDECEC;
+      color: #B42318;
+      border: 1.5px solid #F5B5B5;
     }
 
     footer {
@@ -324,7 +351,7 @@
           Have a question or message? Fill out the form below and it will be sent directly to my Gmail.
         </p>
 
-        <form class="contact-form" action="https://formsubmit.app/f/yfsqr9ftx5" method="POST">
+        <form id="contactForm" class="contact-form" action="https://formsubmit.app/f/yfsqr9ftx5" method="POST">
           <div>
             <label for="fs-name">Name</label>
             <input id="fs-name" type="text" name="name" placeholder="Jane Doe" required>
@@ -337,10 +364,17 @@
             <label for="fs-message">Message</label>
             <textarea id="fs-message" name="message" rows="5" placeholder="How can we help?" required></textarea>
           </div>
-          <!-- Honeypot: leave this hidden field empty to catch bots -->
+
+          <!-- Honeypot -->
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
-          <button type="submit">Submit</button>
+
+          <!-- Redirect back to your site if normal POST happens -->
+          <input type="hidden" name="_redirect" value="https://my-bio-site.mdjobayetislamoni.workers.dev/?sent=1#contact">
+
+          <button type="submit" id="submitBtn">Submit</button>
         </form>
+
+        <div id="formMsg" class="form-msg"></div>
       </div>
     </section>
   </main>
@@ -351,6 +385,61 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formMsg = document.getElementById('formMsg');
+
+    function showMessage(text, type) {
+      formMsg.textContent = text;
+      formMsg.className = 'form-msg show ' + type;
+    }
+
+    // 1) If redirected back with ?sent=1, show success message & clean URL
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('sent') === '1') {
+      showMessage('✔ Thank you! Your message has been sent successfully.', 'success');
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, document.title, window.location.pathname + '#contact');
+      }
+    }
+
+    // 2) AJAX submit so user stays on page and never sees FormSubmit's default page
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('fs-name').value.trim();
+      const email = document.getElementById('fs-email').value.trim();
+      const message = document.getElementById('fs-message').value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      formMsg.className = 'form-msg';
+
+      try {
+        const res = await fetch('https://formsubmit.app/f/yfsqr9ftx5', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({ name, email, message })
+        });
+
+        if (res.ok) {
+          form.reset();
+          showMessage('✔ Thank you! Your message has been sent successfully.', 'success');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit';
+          return;
+        }
+      } catch (err) {
+        // If CORS/AJAX fails, fall back to standard POST with _redirect
+      }
+
+      // Fallback: normal POST -> FormSubmit immediately redirects back to /?sent=1#contact
+      form.submit();
+    });
   </script>
 </body>
 </html>
